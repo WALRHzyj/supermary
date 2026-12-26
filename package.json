@@ -1,0 +1,16 @@
+{
+  "name": "supermary",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SuperMary — Super Mario Bros. x Contra hybrid (web, World 1-1)",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "audit:atlas": "node tools/audit-atlas.mjs",
+    "audit:level": "node tools/audit-level.mjs",
+    "e2e": "node tools/e2e.mjs",
+    "verify": "node tools/audit-atlas.mjs && node tools/audit-level.mjs && node --test tests/*.test.mjs && node tools/e2e.mjs"
+  }
+}

@@ -1,0 +1,49 @@
+SuperMary E2E Report
+time: 2026-12-26T06:41:45.247Z
+url: http://127.0.0.1:53109/index.html?test=1
+flags: {"headed":false,"keepOpen":false,"verbose":false,"only":""}
+
+PASS=19 FAIL=0 WARN=0 SKIP=0
+SHOTS: 01-title.png, 02-play.png, 03a-mushroom.png, 03-big.png, 05a-stomp.png, 04-prone.png, 05-brick.png, 05a-soldier.png, 05b-weapon.png, 06-respawn.png, 07-flag.png, 06-clear.png, 07-win.png, 08-gameover.png
+
+--- STEPS ---
+[PASS] a-title 加载页面 → state=title，无页面错误 (127ms)
+    shot 01-title.png 1024x900 25429B
+[PASS] b-start 按 Enter 开始 → state=play (232ms)
+    shot 02-play.png 1024x900 26165B
+[PASS] c-initial 玩家位于出生点、站在地面、lives=3、weapon=RIFLE (17ms)
+    x=56 y=208 lives=3 weapon=normal
+[PASS] d-move 按住右 60 帧 → x 增加 > 40px；真实键盘也能移动 (587ms)
+    setInput 60 帧位移 77.5px; 真实键盘位移 39.9px
+[PASS] e-jump 跳跃：vy<0、y 降低、落地后 onGround=true、跳高 > 20px (152ms)
+    跳高 71.0px (y 208 → 137.0)
+[PASS] f-qblock-coin 顶问号块 (16,9) → coins 0 → ≥1 (112ms)
+    coins 0 → 1, score=200
+[PASS] g-mushroom 顶蘑菇块 (21,9) → 蘑菇冒出/移动 → 吃到后 big=true (398ms)
+    shot 03-big.png 1024x900; big=true h=24 score=1000
+[PASS] h-goomba-stomp 从上方踩 goomba：回弹 + score +100 + 变扁后消失 (238ms)
+    score 0 → 100; sawFlat=true
+[PASS] i1-fire 按住 fire 30 帧 → 出现玩家子弹（vx>0） (16ms)
+    bullet x=70 y=196 vx=5 vy=0
+[PASS] i2-aim-up 按 up + fire → 子弹向上（vy<0） (14ms)
+    up bullet vx=0.00 vy=-5.00
+[PASS] i3-prone 按住 down → player.prone=true（松开恢复） (84ms)
+[PASS] i4-brick 重装主角顶碎砖块 (20,9)：score+50 或瓦片变空 (614ms)
+    前置：已变大; 砖块被顶碎：score 1000 → 1050
+[PASS] i5-soldier 向右射击击杀跑步兵：score +200 (166ms)
+    soldier 击杀：score 0 → 200
+[PASS] j-weapon 武器块 (78,9) 出 weapon 道具（可选） (101ms)
+    weapon 道具出现：[{"kind":"weapon","x":1256,"y":144,"emerge":4}]
+[PASS] k-pit-death 走过检查点后掉坑：死亡 → 复活 lives-1 且在检查点 (515ms)
+    checkpoint=1; 进入死亡状态 state=die; 复活位置 x=1160, checkpoint=1, lives 3→2
+[PASS] l-flag 传送到旗杆前 → 向右 → state=flag (153ms)
+    触旗：state=flag x=3172 score=100
+[PASS] l2-clear 等待 flag → clear（滑杆+走进城堡） (300ms)
+    state=clear score=19250; shot 06-clear.png 1024x900
+[PASS] l3-win 等待 clear → win，并截图 07-win.png (533ms)
+    state=win score=19250; shot 07-win.png 1024x900
+[PASS] m-gameover （可选）三次死亡 → gameover (1315ms)
+    进入 gameover 并截图
+
+--- PAGE ERRORS (0) ---
+(none)

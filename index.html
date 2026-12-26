@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>SuperMary — 超级玛丽 × 魂斗罗 · World 1-1</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%235c94fc'/><rect x='3' y='3' width='10' height='4' fill='%23d82800'/><rect x='5' y='7' width='6' height='6' fill='%230058f8'/></svg>" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0b0b0f; overflow: hidden; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    #wrap { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    #screen { image-rendering: pixelated; image-rendering: crisp-edges; background: #000; display: block; touch-action: none; }
+    #help { color: #8a8aa0; font-size: 12px; text-align: center; line-height: 1.6; user-select: none; padding: 0 12px; }
+    #help b { color: #d8d8e8; font-weight: 600; }
+    #touch { display: none; position: fixed; inset: auto 0 0 0; height: 42vh; pointer-events: none; z-index: 10; }
+    #touch .pad { position: absolute; bottom: 16px; display: grid; gap: 6px; pointer-events: auto; user-select: none; -webkit-user-select: none; }
+    #touch .dpad { left: 16px; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); }
+    #touch .btns { right: 14px; grid-template-columns: repeat(2, 64px); grid-template-rows: repeat(2, 64px); }
+    #touch button { border: 2px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; font: 700 16px ui-monospace, monospace; touch-action: none; }
+    #touch button.on { background: rgba(248,208,48,.45); }
+    #touch .sp { grid-column: 2; grid-row: 2; }
+    @media (pointer: coarse) { #touch { display: block; } #help { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="screen" width="768" height="720" aria-label="SuperMary game screen"></canvas>
+    <div id="help">
+      <b>←→</b>/<b>AD</b> 移动 · <b>↑↓</b>/<b>WS</b> 瞄准 · <b>Z</b>/<b>空格</b> 跳 · <b>Shift</b> 冲刺 · <b>J</b>/<b>X</b> 射击 ·
+      <b>Enter</b> 开始 · <b>P</b> 暂停 · <b>M</b> 静音<br/>
+      魂斗罗式：八方向射击、卧倒平射、打碎砖块 · 玛丽式：踩怪、助跑跳、顶问号块出蘑菇/火花
+    </div>
+  </div>
+  <div id="touch" aria-hidden="true"></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
